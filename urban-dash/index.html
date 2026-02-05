@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Real Estate Dashboard - Complete</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/script.css">
+</head>
+  <body>
+  <!-- Menu Toggle Button -->
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+  <div class="dashboard-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">URBAN</div>
+      <nav>
+        <ul>
+          <li class="active" onclick="showSection('dashboard')">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Dashboard</span>
+          </li>
+          <li onclick="showSection('projects')">
+            <span class="nav-icon">🏢</span>
+            <span class="nav-text">Projects</span>
+          </li>
+          <li onclick="showSection('sales')">
+            <span class="nav-icon">💰</span>
+            <span class="nav-text">Sales Data</span>
+          </li>
+          <li onclick="showSection('inventory')">
+            <span class="nav-icon">📦</span>
+            <span class="nav-text">Inventory</span>
+          </li>
+          <li onclick="showSection('leads')">
+            <span class="nav-icon">📩</span>
+            <span class="nav-text">Leads</span>
+          </li>
+          <li onclick="showSection('analytics')">
+            <span class="nav-icon">📈</span>
+            <span class="nav-text">Analytics</span>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- HEADER -->
+      <header class="header">
+        <h1>Urban Real Estate Dashboard</h1>
+        <div class="header-actions">
+          <select class="form-input" style="padding: 0.5rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px;">
+            <option>Admin</option>
+            <option>Sales Manager</option>
+            <option>Agent</option>
+          </select>
+          <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD SECTION -->
+      <div id="dashboard" class="section">
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-label">Total Projects</div>
+            <div class="stat-value">24</div>
+            <div class="stat-change">+12% from last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏠</div>
+            <div class="stat-label">Total Properties</div>
+            <div class="stat-value">1,180</div>
+            <div class="stat-change">+8% growth</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Monthly Revenue</div>
+            <div class="stat-value" id="totalRevenue">₹0 Cr</div>
+            <div class="stat-change">Updated from data</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📩</div>
+            <div class="stat-label">New Inquiries</div>
+            <div class="stat-value" id="totalLeads">0</div>
+            <div class="stat-change">Added via form</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-label">Sales Growth</div>
+            <div class="stat-value">+18%</div>
+            <div class="stat-change">Year over year</div>
+          </div>
+        </div>
+
+        <!-- PROJECTS BY LOCATION -->
+        <div class="data-section">
+          <h2 class="section-title">Projects by Location (Nashik)</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Location</th>
+                <th>Active Projects</th>
+                <th>Sold / Available</th>
+                <th>Avg ₹ / sq.ft</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Gangapur Road</td><td>5</td><td>210 / 300</td><td>₹4,800</td></tr>
+              <tr><td>Indira Nagar</td><td>4</td><td>180 / 250</td><td>₹4,200</td></tr>
+              <tr><td>College Road</td><td>3</td><td>140 / 180</td><td>₹5,000</td></tr>
+              <tr><td>Trimbak Road</td><td>2</td><td>90 / 150</td><td>₹3,800</td></tr>
+              <tr><td>Dwarka</td><td>3</td><td>160 / 220</td><td>₹4,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PROJECTS SECTION -->
+      <div id="projects" class="section" style="display: none;">
+        <div class="data-section">
+          <h2 class="section-title">Project Status Tracker</h2>
+          <div class="status-grid">
+            <div class="project-card">
+              <h4>Green Heights</h4>
+              <p>Builder: Urban Group</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%"></div>
+              </div>
+              <small>Completed</small>
+            </div>
+            <div class="project-card">
+              <h4>Urban Nest</h4>
+              <p>Builder: Urban Group</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 65%"></div>
+              </div>
+              <small>Ongoing – Dec 2026</small>
+            </div>
+            <div class="project-card">
+              <h4>Skyline Plaza</h4>
+              <p>Builder: Urban Group</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%"></div>
+              </div>
+              <small>Upcoming – 2027</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SALES DATA SECTION -->
+      <div id="sales" class="section" style="display: none;">
+        <div class="data-section">
+          <div class="section-header">
+            <h2 class="section-title">Sales Data Entry - Charts Update on Input</h2>
+            <button class="btn btn-primary" onclick="addSalesRow()">+ Add Sale Entry</button>
+          </div>
+          
+          <table class="data-table" id="dataTable">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Property Type</th>
+                <th>Units Sold</th>
+                <th>Revenue (₹ Cr)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr id="emptyRow">
+                <td colspan="5">
+                  <div class="empty-state">
+                    <div class="empty-state-icon">📊</div>
+                    <div class="empty-state-text">No data entered yet</div>
+                    <div class="empty-state-subtext">Click "Add Sale Entry" to start entering data. Charts will update automatically!</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PROPERTY TYPE DISTRIBUTION TABLE -->
+        <div class="data-section" style="margin-top: 2rem;">
+          <div class="section-header">
+            <h2 class="section-title">Property Type Distribution - Updates Pie Chart</h2>
+            <button class="btn btn-primary" onclick="addPropertyTypeRow()">+ Add Property Type</button>
+          </div>
+          
+          <table class="data-table" id="propertyTypeTable">
+            <thead>
+              <tr>
+                <th>Property Type</th>
+                <th>Total Units Sold</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="propertyTypeBody">
+              <tr id="emptyPropertyRow">
+                <td colspan="3">
+                  <div class="empty-state">
+                    <div class="empty-state-icon">🏠</div>
+                    <div class="empty-state-text">No property types yet</div>
+                    <div class="empty-state-subtext">Add property types to track distribution in pie chart</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INVENTORY SECTION -->
+      <div id="inventory" class="section" style="display: none;">
+        <div class="data-section">
+          <h2 class="section-title">Inventory Management</h2>
+          
+          <div class="inventory-grid">
+            <div class="inv-card">
+              <h4>Available Units</h4>
+              <p>420</p>
+            </div>
+            <div class="inv-card">
+              <h4>Booked Units</h4>
+              <p>610</p>
+            </div>
+            <div class="inv-card">
+              <h4>Blocked Units</h4>
+              <p>150</p>
+            </div>
+            <div class="inv-card">
+              <h4>Avg Price / sq.ft</h4>
+              <p>₹4,500</p>
+            </div>
+          </div>
+
+          <h3 style="margin: 2rem 0 1rem; font-size: 1.3rem; color: var(--dark);">Floor-wise Availability</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Floor</th>
+                <th>Available</th>
+                <th>Booked</th>
+                <th>Blocked</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1st Floor</td><td>12</td><td>20</td><td>3</td></tr>
+              <tr><td>2nd Floor</td><td>15</td><td>18</td><td>2</td></tr>
+              <tr><td>3rd Floor</td><td>18</td><td>15</td><td>2</td></tr>
+              <tr><td>4th Floor</td><td>20</td><td>12</td><td>3</td></tr>
+              <tr><td>5th Floor</td><td>22</td><td>10</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LEADS SECTION -->
+      <div id="leads" class="section" style="display: none;">
+        <div class="data-section">
+          <h2 class="section-title">Add New Lead / Inquiry</h2>
+          
+          <form class="lead-form" onsubmit="addLead(event)">
+            <input type="text" placeholder="Customer Name" required id="leadName">
+            <input type="tel" placeholder="Phone Number" required id="leadPhone">
+            <input type="email" placeholder="Email" required id="leadEmail">
+            
+            <select required id="leadPropertyType">
+              <option value="">Property Type</option>
+              <option>1 BHK</option>
+              <option>2 BHK</option>
+              <option>3 BHK</option>
+              <option>Plot</option>
+              <option>Commercial</option>
+            </select>
+            
+            <select required id="leadBudget">
+              <option value="">Budget Range</option>
+              <option>Below ₹30 L</option>
+              <option>₹30-70 L</option>
+              <option>Above ₹70 L</option>
+            </select>
+            
+            <select required id="leadLocation">
+              <option value="">Preferred Location</option>
+              <option>Gangapur Road</option>
+              <option>Indira Nagar</option>
+              <option>College Road</option>
+              <option>Trimbak Road</option>
+              <option>Dwarka</option>
+            </select>
+            
+            <textarea placeholder="Message / Requirements" id="leadMessage"></textarea>
+            
+            <button type="submit" class="btn btn-success">Add Lead</button>
+          </form>
+        </div>
+
+        <!-- LEADS TABLE -->
+        <div class="data-section" style="margin-top: 2rem;">
+          <h2 class="section-title">Recent Leads</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Property Type</th>
+                <th>Budget</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody">
+              <tr>
+                <td colspan="5">
+                  <div class="empty-state">
+                    <div class="empty-state-icon">📩</div>
+                    <div class="empty-state-text">No leads yet</div>
+                    <div class="empty-state-subtext">Add your first lead using the form above</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ANALYTICS SECTION -->
+      <div id="analytics" class="section" style="display: none;">
+        <div class="data-section">
+          <h2 class="section-title">Sales & Revenue Analytics</h2>
+          
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h3 class="chart-title">Monthly Sales Trend</h3>
+              <div class="chart-container">
+                <canvas id="salesChart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3 class="chart-title">Revenue Analysis (₹ Cr)</h3>
+              <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3 class="chart-title">Property Type Distribution</h3>
+              <div class="chart-container">
+                <canvas id="propertyChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- NOTIFICATION -->
+  <div class="notification" id="notification">
+    <span class="notification-icon" id="notificationIcon">✓</span>
+    <span id="notificationText"></span>
+  </div>
+    <script src="js/dashboard.js"></script>
+  </body>
